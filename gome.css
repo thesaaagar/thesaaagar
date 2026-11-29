@@ -365,10 +365,11 @@ body.sxt-dark-mode #_sx-nav {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 265px;
+  width: 220px;
   max-width: 82vw;
   background: var(--md-surface-container);
   border-right: 1px solid var(--md-border);
+  border-radius: 0 25px 25px 0;
   box-shadow: var(--md-elevation-5);
   z-index: 2001;
   transform: translateX(-100%);
@@ -434,10 +435,10 @@ body.sxt-dark-mode #_sx-drw ._sx-drw-h { background: #202c33; border-bottom: 1px
 #_sx-drw ._sx-sub {
   display: none;
   flex-direction: column;
-  margin: 2px 0 6px 20px;
-  padding-left: 10px;
+  margin: 2px 0 6px 14px;
+  padding-left: 5px;
   gap: 2px;
-  border-radius: 10px 0px 0px 10px;
+  border-radius: 600px 0px 0px 20px;
   border-left: 2px solid var(--md-primary);
 }
 #_sx-drw ._sx-has-sub._sx-exp ._sx-sub { display: flex; animation: sxSlideReveal 0.24s var(--ease-expo) both; }
