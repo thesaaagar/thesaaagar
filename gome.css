@@ -610,9 +610,10 @@ body.sxt-dark-mode .hero-banner {
    7. CONTAINERS, GRID & AUTOMATIC STAGGERED WAVE
    ========================================================================== */
 .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 16px; }
-.main-container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 16px 14px; flex-grow: 1; animation: sxSlideReveal 0.42s var(--ease-expo) both; }
+.main-container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 10px 10px; flex-grow: 1; animation: sxSlideReveal 0.42s var(--ease-expo) both; }
+.main-zero { width: 100%; max-width: 1040px; margin: 0 auto; padding: 5px 5px; flex-grow: 1; animation: sxSlideReveal 0.42s var(--ease-expo) both; }
 .section { padding: 6px 0; width: 100%; }
-.row { display: flex; flex-wrap: wrap; gap: 14px; width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
 .col { flex: 1 1 260px; min-width: 0; max-width: 100%; animation: sxSlideReveal 0.42s var(--ease-expo) both; }
 
 .row > .col:nth-child(1), .steps-container > .step-card:nth-child(1), .grid > *:nth-child(1), .list-group > .list-item:nth-child(1) { animation-delay: 0.04s; }
