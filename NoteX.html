@@ -1,0 +1,1759 @@
+<link rel="manifest" href="https://thesaaagar.github.io/thesaaagar/manifest.json" />
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="https://thesaaagar.github.io/thesaaagar/gome.css" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Merriweather:wght@400;700&family=Outfit:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<link id="sxn-pwa-manifest" rel="manifest" href="" />
+
+<style>
+  :root {
+    --note-yellow: #fff176; --note-green: #81c784; --note-blue: #64b5f6; --note-red: #e57373;
+    --note-purple: #ba68c8; --note-orange: #ffb74d; --note-teal: #4db6ac; --note-pink: #f06292;
+    --note-lime: #dce775; --note-indigo: #7986cb; --note-amber: #ffd54f; --note-cyan: #4dd0e1;
+    --note-mint: #a7f3d0; --note-peach: #fed7aa; --note-lavender: #ddd6fe; --note-rose: #fecdd3;
+    --editor-font-family: 'Plus Jakarta Sans', sans-serif;
+    --editor-font-size: 15px;
+    --editor-line-height: 1.6;
+  }
+
+  /* Custom App Themes */
+  body.theme-red {
+    --md-primary: #dc2626; --md-primary-dark: #991b1b; --md-primary-container: #fee2e2; --md-on-primary-container: #7f1d1d;
+    --md-surface: #fef2f2; --md-surface-container: #ffffff; --md-surface-variant: #fee2e2;
+  }
+  body.theme-phonepe {
+    --md-primary: #5f259f; --md-primary-dark: #3c1468; --md-primary-container: #f3e8ff; --md-on-primary-container: #3b0764;
+    --md-surface: #faf5ff; --md-surface-container: #ffffff; --md-surface-variant: #f3e8ff;
+  }
+  body.theme-indian {
+    --md-primary: #ff671f; --md-primary-dark: #046a38; --md-primary-container: #fff7ed; --md-on-primary-container: #064e3b;
+    --md-surface: #fffbeb; --md-surface-container: #ffffff; --md-surface-variant: #ecfdf5;
+  }
+
+  #_sx-edge-dock ~ #_sx-edge-dock { display: none !important; }
+
+  #sxn-app-root {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 58px;
+    width: 100vw; height: calc(100dvh - 58px);
+    background: var(--md-surface); color: var(--md-text);
+    display: flex; overflow: hidden; z-index: 9000;
+    font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box;
+  }
+  #sxn-app-root * { box-sizing: border-box; }
+
+  /* Drawer Veil & Sidebar (Portaled to Body Above Veil - Fixes Blur/Freeze Bug) */
+  #sxn-veil {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.52); z-index: 99990 !important;
+  }
+  #sxn-veil.open { display: block !important; }
+
+  #sxn-sidebar {
+    width: 272px; flex-shrink: 0;
+    background: var(--md-surface-container); color: var(--md-text);
+    border-right: 1px solid var(--md-border);
+    display: flex; flex-direction: column; height: 100%;
+    z-index: 99995 !important; transition: transform 0.25s ease;
+  }
+
+  .sxn-brand {
+    padding: 12px 14px;
+    background: linear-gradient(135deg, var(--md-primary) 0%, var(--md-primary-dark) 100%);
+    color: #fff; display: flex; align-items: center; justify-content: space-between;
+  }
+  body.theme-indian .sxn-brand {
+    background: linear-gradient(135deg, #ff9933 0%, #1d4ed8 50%, #138808 100%);
+  }
+
+  .sxn-sb-nav { padding: 10px; border-bottom: 1px solid var(--md-border); display: flex; flex-direction: column; gap: 4px; }
+  .sxn-nav-btn {
+    width: 100%; background: transparent; border: 1px solid transparent; border-radius: 10px;
+    padding: 8px 11px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    color: var(--md-text); font-size: 13px; font-weight: 600; text-align: left;
+  }
+  .sxn-nav-btn:hover { background: var(--md-surface-variant); }
+  .sxn-nav-btn.active { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: var(--md-primary); }
+
+  .sxn-sb-scroll { flex: 1; overflow-y: auto; padding: 10px; }
+  .sxn-sb-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--md-text-variant); margin: 6px 4px; display: flex; align-items: center; justify-content: space-between; }
+  .sxn-sb-foot { padding: 10px; border-top: 1px solid var(--md-border); background: var(--md-surface-variant); display: flex; flex-direction: column; gap: 6px; }
+
+  .sxn-workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  .sxn-topbar { background: var(--md-surface-container); border-bottom: 1px solid var(--md-border); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+  .sxn-icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--md-border);
+    background: var(--md-surface-variant); color: var(--md-text);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13.5px; flex-shrink: 0; text-decoration: none !important;
+  }
+  .sxn-icon-btn:hover, .sxn-icon-btn.active { background: var(--md-primary); color: #fff; border-color: var(--md-primary); }
+  #sxn-burger-btn, #sxn-close-sb-btn { display: none; }
+
+  .sxn-scroll-body { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 95px; }
+  .sxn-container { max-width: 1120px; margin: 0 auto; width: 100%; }
+
+  /* Floating Action Button (+ New Note) */
+  .sxn-fab {
+    position: fixed; right: 16px; bottom: 72px; height: 48px; padding: 0 18px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--md-primary) 0%, var(--md-primary-dark) 100%);
+    color: #fff; border: none; box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; z-index: 9010;
+    animation: sxnPulse 2.4s infinite ease-in-out;
+  }
+  @keyframes sxnPulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+  /* Bottom Navigation Bar */
+  #sxn-bnav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 58px;
+    background: var(--md-surface-container); border-top: 1px solid var(--md-border);
+    display: flex; align-items: center; justify-content: space-around; z-index: 9020;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+  .sxn-bnav-item {
+    flex: 1; height: 100%; border: none; background: transparent; color: var(--md-text-variant);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-size: 10.5px; font-weight: 600;
+  }
+  .sxn-bnav-item i { font-size: 16px; padding: 3px 13px; border-radius: 999px; }
+  .sxn-bnav-item.active { color: var(--md-primary-dark); }
+  .sxn-bnav-item.active i { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  #bnav-new i { background: var(--md-primary); color: #fff; padding: 5px 15px; animation: sxnNavPop 2s infinite; }
+  @keyframes sxnNavPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+  /* Notes Grid & List */
+  .sxn-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+  @media (min-width: 920px) { .sxn-notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sxn-notes-grid.list-mode { grid-template-columns: 1fr !important; }
+
+  .sxn-card {
+    position: relative; border: 1px solid var(--md-border); border-radius: 14px; padding: 13px;
+    background: var(--md-surface-container); color: var(--md-text); box-shadow: var(--md-elevation-1);
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; cursor: pointer;
+  }
+  .sxn-card-actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+  .sxn-mini-btn {
+    width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.14);
+    background: rgba(255,255,255,0.92); color: #111b21; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer;
+  }
+  .sxn-card-title { font-weight: 700; font-size: 0.96rem; padding-top: 24px; margin-bottom: 6px; word-break: break-word; }
+  .sxn-card-body { font-size: 13px; line-height: 1.5; max-height: 170px; overflow-y: auto; margin-bottom: 8px; word-break: break-word; }
+  .sxn-card-body img, .fs-editor-body img { max-width: 100%; border-radius: 8px; margin: 6px 0; display: block; }
+  .sxn-card-body audio, .fs-editor-body audio { width: 100%; height: 34px; margin: 6px 0; display: block; }
+  .sxn-card-foot { font-size: 11px; opacity: 0.8; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 6px; }
+
+  /* FULLSCREEN STUDIO EDITOR (Keyboard-Aware Floating Bottom Dock) */
+  #sxn-fs-editor {
+    position: fixed; top: 0; left: 0; right: 0; height: 100dvh;
+    background: var(--md-surface); z-index: 99998 !important;
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  #sxn-fs-editor.open { display: flex !important; }
+
+  .fs-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--md-surface-container); border-bottom: 1px solid var(--md-border); gap: 8px; flex-shrink: 0; }
+  .fs-ribbon { display: flex; align-items: center; gap: 5px; padding: 7px 10px; background: var(--md-surface-variant); border-bottom: 1px solid var(--md-border); overflow-x: auto; flex-shrink: 0; }
+  .rib-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--md-border);
+    background: var(--md-surface-container); color: var(--md-text);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; flex-shrink: 0; position: relative;
+  }
+  .rib-btn:hover, .rib-btn.active { background: var(--md-primary); color: #fff; }
+  .rib-btn.rec-live { background: #ea0038; color: #fff; }
+
+  .fs-canvas { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; }
+  .fs-inner { max-width: 840px; width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+  .fs-title { width: 100%; border: none; background: transparent; font-size: 1.35rem; font-weight: 800; outline: none; color: inherit; margin-bottom: 6px; }
+  .fs-editor-body {
+    width: 100%; flex: 1; min-height: 140px; border: none; background: transparent; outline: none; color: inherit;
+    font-family: var(--editor-font-family); font-size: var(--editor-font-size); line-height: var(--editor-line-height);
+  }
+  .fs-editor-body:empty:before { content: attr(data-placeholder); opacity: 0.55; }
+
+  /* Floating Keyboard Dock (Colors + Patterns + Export + Big Save) */
+  #fs-keyboard-dock {
+    flex-shrink: 0;
+    background: var(--md-surface-container);
+    border-top: 1px solid var(--md-border);
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    z-index: 10;
+  }
+
+  .fs-split-dock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 6px 10px; }
+  .fs-scroll-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 3px 2px; }
+  .c-swatch {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
+  }
+  .c-swatch.selected, .p-swatch.selected { outline: 2px solid var(--md-primary); transform: scale(1.12); }
+  .p-swatch {
+    width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--md-outline); background: #fff; color: #111b21;
+    cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+  }
+
+  .fs-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 10px; border-top: 1px solid var(--md-border);
+  }
+  .fs-foot-btns { display: flex; align-items: center; gap: 5px; }
+  /* Slim .TXT, .MD, .PDF buttons */
+  .btn-slim-exp {
+    height: 28px !important; padding: 0 8px !important; font-size: 11px !important;
+    border-radius: 6px !important; margin: 0 !important; min-width: auto !important;
+  }
+  /* Bigger prominent Save button */
+  .btn-big-save {
+    height: 36px !important; padding: 0 18px !important; font-size: 13.5px !important;
+    font-weight: 700 !important; border-radius: 999px !important; margin: 0 !important;
+  }
+
+  /* 16 Colors */
+  .note-color-yellow { background: var(--note-yellow) !important; color: #212529 !important; }
+  .note-color-green { background: var(--note-green) !important; color: #1b4332 !important; }
+  .note-color-blue { background: var(--note-blue) !important; color: #0d3b66 !important; }
+  .note-color-red { background: var(--note-red) !important; color: #49111c !important; }
+  .note-color-purple { background: var(--note-purple) !important; color: #2b0938 !important; }
+  .note-color-orange { background: var(--note-orange) !important; color: #3d2300 !important; }
+  .note-color-teal { background: var(--note-teal) !important; color: #002e2b !important; }
+  .note-color-pink { background: var(--note-pink) !important; color: #3a001e !important; }
+  .note-color-lime { background: var(--note-lime) !important; color: #263238 !important; }
+  .note-color-indigo { background: var(--note-indigo) !important; color: #1a237e !important; }
+  .note-color-amber { background: var(--note-amber) !important; color: #3e2723 !important; }
+  .note-color-cyan { background: var(--note-cyan) !important; color: #004d40 !important; }
+  .note-color-mint { background: var(--note-mint) !important; color: #064e3b !important; }
+  .note-color-peach { background: var(--note-peach) !important; color: #7c2d12 !important; }
+  .note-color-lavender { background: var(--note-lavender) !important; color: #4c1d95 !important; }
+  .note-color-rose { background: var(--note-rose) !important; color: #881337 !important; }
+
+  /* 16 Patterns */
+  .note-pattern-lined { background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(0,128,105,0.16) 24px) !important; }
+  .note-pattern-margin { background-image: linear-gradient(to right, transparent 24px, rgba(234,0,56,0.35) 25px, transparent 26px), repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(2,132,199,0.14) 24px) !important; }
+  .note-pattern-grid { background-image: linear-gradient(to right, rgba(0,168,132,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,168,132,0.13) 1px, transparent 1px) !important; background-size: 18px 18px !important; }
+  .note-pattern-dots { background-image: radial-gradient(rgba(124,58,237,0.28) 1.5px, transparent 1.5px) !important; background-size: 14px 14px !important; }
+  .note-pattern-diagonal { background-image: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(245,158,11,0.13) 10px, rgba(245,158,11,0.13) 13px) !important; }
+  .note-pattern-checker { background-image: linear-gradient(45deg, rgba(236,72,153,0.08) 25%, transparent 25%), linear-gradient(-45deg, rgba(236,72,153,0.08) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(236,72,153,0.08) 75%), linear-gradient(-45deg, transparent 75%, rgba(236,72,153,0.08) 75%) !important; background-size: 20px 20px !important; }
+  .note-pattern-symbols { background-image: radial-gradient(circle at 8px 8px, rgba(2,132,199,0.2) 2.5px, transparent 3px), radial-gradient(circle at 22px 22px, rgba(245,158,11,0.2) 3px, transparent 3.5px) !important; background-size: 30px 30px !important; }
+  .note-pattern-rainbow { background-image: linear-gradient(135deg, rgba(255,153,51,0.14) 0%, rgba(236,72,153,0.12) 50%, rgba(37,99,235,0.14) 100%) !important; }
+  .note-pattern-sunset { background-image: linear-gradient(160deg, rgba(251,146,60,0.22) 0%, rgba(244,63,94,0.18) 100%) !important; }
+  .note-pattern-ocean { background-image: radial-gradient(circle at 100% 0%, rgba(6,182,212,0.22), transparent 60%), linear-gradient(180deg, rgba(59,130,246,0.1) 0%, rgba(16,185,129,0.15) 100%) !important; }
+  .note-pattern-mintwave { background-image: repeating-radial-gradient(circle at 0 0, transparent 0, rgba(16,185,129,0.09) 14px, transparent 28px) !important; }
+  .note-pattern-confetti { background-image: radial-gradient(#f43f5e 1.5px, transparent 1.5px), radial-gradient(#3b82f6 1.5px, transparent 1.5px), radial-gradient(#f59e0b 1.5px, transparent 1.5px) !important; background-size: 28px 28px !important; background-position: 0 0, 14px 14px, 7px 21px !important; }
+  .note-pattern-blueprint { background-color: #e0f2fe !important; color: #0c4a6e !important; background-image: linear-gradient(to right, rgba(2,132,199,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(2,132,199,0.16) 1px, transparent 1px) !important; background-size: 16px 16px !important; }
+  .note-pattern-honeycomb { background-image: radial-gradient(circle, rgba(245,158,11,0.22) 2px, transparent 2.5px) !important; background-size: 16px 14px !important; }
+  .note-pattern-zigzag { background-image: linear-gradient(135deg, rgba(139,92,246,0.1) 25%, transparent 25%), linear-gradient(225deg, rgba(139,92,246,0.1) 25%, transparent 25%) !important; background-size: 20px 20px !important; }
+  .note-pattern-aurora { background-image: linear-gradient(125deg, rgba(52,211,153,0.18), rgba(96,165,250,0.18), rgba(192,132,252,0.18)) !important; }
+
+  .sx-todo-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.5); }
+  .sx-todo-row.done span { text-decoration: line-through; opacity: 0.6; }
+  .sx-code-box { background: #111b21; color: #d9fdd3; padding: 10px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; margin: 8px 0; }
+
+  .sxn-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100005 !important;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .sxn-modal.open { display: flex !important; }
+  .sxn-modal-card {
+    background: var(--md-surface-container); color: var(--md-text);
+    border-radius: 16px; padding: 18px; width: 100%; max-width: 480px;
+    max-height: 88vh; overflow-y: auto; box-shadow: var(--md-elevation-5);
+  }
+
+  .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--md-border); }
+
+  @media (max-width: 900px) {
+    #sxn-sidebar {
+      position: fixed !important; top: 0 !important; bottom: 0 !important; left: 0 !important; height: 100dvh !important;
+      transform: translateX(-105%);
+    }
+    #sxn-sidebar.open { transform: translateX(0) !important; }
+    #sxn-burger-btn, #sxn-close-sb-btn { display: inline-flex !important; }
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #sxn-print-box, #sxn-print-box * { visibility: visible; }
+    #sxn-print-box { position: fixed; inset: 0; padding: 20px; background: #fff; color: #000; }
+  }
+</style>
+
+<div id="sxn-veil"></div>
+
+<div id="sxn-app-root">
+  <!-- Left Sidebar Drawer -->
+  <div id="sxn-sidebar">
+    <div class="sxn-brand">
+      <div class="d-flex items-center gap-2">
+        <i class="fa-solid fa-note-sticky"></i>
+        <div>
+          <div style="font-weight:800;font-size:14px;">SagarX Notes Pro</div>
+          <div style="font-size:11px;opacity:0.88;">100% Offline PWA Studio</div>
+        </div>
+      </div>
+      <button type="button" class="sxn-icon-btn" id="sxn-close-sb-btn" style="background:rgba(255,255,255,0.25);color:#fff;border:none;">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="sxn-sb-nav">
+      <button type="button" class="sxn-nav-btn active" data-view="notes">
+        <span><i class="fa-solid fa-house" style="width:18px;color:var(--md-primary);"></i> Home (Saved Notes)</span>
+        <span class="tag" id="cnt-notes">0</span>
+      </button>
+      <button type="button" class="sxn-nav-btn" data-view="todo">
+        <span><i class="fa-solid fa-square-check" style="width:18px;color:var(--md-primary);"></i> To-Do Lists</span>
+        <span class="tag" id="cnt-todo">0</span>
+      </button>
+      <button type="button" class="sxn-nav-btn" data-view="media">
+        <span><i class="fa-solid fa-photo-film" style="width:18px;color:var(--md-primary);"></i> Media Vault</span>
+        <span class="tag" id="cnt-media">0</span>
+      </button>
+      <button type="button" class="sxn-nav-btn" data-view="archive">
+        <span><i class="fa-solid fa-box-archive" style="width:18px;color:var(--md-primary);"></i> Archive</span>
+        <span class="tag" id="cnt-archive">0</span>
+      </button>
+      <button type="button" class="sxn-nav-btn" data-view="trash">
+        <span><i class="fa-solid fa-trash-can" style="width:18px;color:#ea0038;"></i> Trash Bin</span>
+        <span class="tag" id="cnt-trash">0</span>
+      </button>
+      <button type="button" class="sxn-nav-btn" data-view="settings">
+        <span><i class="fa-solid fa-gear" style="width:18px;color:var(--md-primary);"></i> Settings &amp; Sync</span>
+      </button>
+    </div>
+
+    <div class="sxn-sb-scroll">
+      <div class="sxn-sb-lbl"><span>Quick Templates</span></div>
+      <div class="btn-grid-2 mb-3">
+        <button type="button" class="button button-sm button-secondary" data-tpl="meeting"><i class="fa-solid fa-users"></i> Meeting</button>
+        <button type="button" class="button button-sm button-secondary" data-tpl="journal"><i class="fa-solid fa-book"></i> Journal</button>
+        <button type="button" class="button button-sm button-secondary" data-tpl="expense"><i class="fa-solid fa-wallet"></i> Expense</button>
+        <button type="button" class="button button-sm button-secondary" data-tpl="project"><i class="fa-solid fa-diagram-project"></i> Project</button>
+      </div>
+
+      <div class="sxn-sb-lbl">
+        <span>Folders</span>
+        <button type="button" id="btn-add-folder" class="button button-sm button-secondary p-1" style="font-size:10px;height:auto;">+ Add</button>
+      </div>
+      <div id="sb-folders-box" class="mb-3"></div>
+
+      <div class="sxn-sb-lbl"><span>Tags (#work, #ideas)</span></div>
+      <div id="sb-tags-box" class="chip-group mb-3"></div>
+    </div>
+
+    <div class="sxn-sb-foot">
+      <button type="button" id="btn-install-pwa" class="button button-sm button-primary w-100 m-0 hidden">
+        <i class="fa-solid fa-download"></i> Install PWA App
+      </button>
+      <button type="button" id="btn-open-guide" class="button button-sm button-secondary w-100 m-0">
+        <i class="fa-solid fa-circle-question"></i> How to Use &amp; FAQs
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="sxn-workspace">
+    <div class="sxn-topbar">
+      <div class="d-flex items-center gap-2 flex-1" style="min-width:0;">
+        <button type="button" class="sxn-icon-btn" id="sxn-burger-btn"><i class="fa-solid fa-bars"></i></button>
+        <div class="search-bar flex-1" style="height:36px;padding:0 12px;">
+          <i class="fa-solid fa-magnifying-glass search-icon" style="font-size:13px;"></i>
+          <input type="text" id="sxn-search" class="search-input" placeholder="Search notes, #tags, folders..." style="font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="d-flex items-center gap-1 flex-shrink-0">
+        <span class="status-pill status-online" style="font-size:11px;padding:3px 8px;">
+          <span class="status-dot"></span> <span id="sync-badge-txt">Offline Saved</span>
+        </span>
+        <button type="button" class="sxn-icon-btn" id="btn-toggle-grid" title="Grid / List View"><i class="fa-solid fa-list"></i></button>
+        <button type="button" class="sxn-icon-btn" id="btn-top-trash" title="Trash Bin"><i class="fa-solid fa-trash-can"></i></button>
+        <a href="/" class="sxn-icon-btn" style="background:var(--md-primary-container);color:var(--md-on-primary-container);" title="Home"><i class="fa-solid fa-house"></i></a>
+      </div>
+    </div>
+
+    <div class="sxn-scroll-body">
+      <div class="sxn-container">
+
+        <!-- 1. HOME VIEW -->
+        <div id="view-notes">
+          <div class="d-flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div class="filter-group flex-1" id="home-cat-bar">
+              <button type="button" class="filter-chip selected" data-cat="All">All</button>
+              <button type="button" class="filter-chip" data-cat="Pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</button>
+              <button type="button" class="filter-chip" data-cat="Personal">Personal</button>
+              <button type="button" class="filter-chip" data-cat="Work">Work</button>
+              <button type="button" class="filter-chip" data-cat="Ideas">Ideas</button>
+            </div>
+            <select id="home-sort-sel" class="select" style="width:auto;padding:6px 12px;font-size:12px;border-radius:999px;">
+              <option value="updated">Last Modified</option>
+              <option value="created">Newest First</option>
+              <option value="title">Title (A-Z)</option>
+            </select>
+          </div>
+
+          <div id="sec-pinned" class="mb-4" style="display:none;">
+            <h4 class="mb-2"><i class="fa-solid fa-thumbtack" style="color:var(--md-primary);"></i> Pinned Notes</h4>
+            <div id="grid-pinned" class="sxn-notes-grid"></div>
+          </div>
+
+          <div id="sec-regular">
+            <h4 class="mb-2"><i class="fa-solid fa-note-sticky" style="color:var(--md-primary);"></i> Saved Notes</h4>
+            <div id="grid-regular" class="sxn-notes-grid"></div>
+          </div>
+
+          <div id="empty-notes" class="empty-state card" style="display:none;">
+            <div class="empty-state-icon"><i class="fa-solid fa-note-sticky"></i></div>
+            <h3 class="empty-state-title">No saved notes yet</h3>
+            <p class="empty-state-desc">Tap + New Note below to write and save offline!</p>
+          </div>
+        </div>
+
+        <!-- 2. TO-DO VIEW -->
+        <div id="view-todo" style="display:none;">
+          <h3 class="mb-3"><i class="fa-solid fa-square-check" style="color:var(--md-primary);"></i> To-Do Lists</h3>
+          <div class="card mb-3">
+            <div class="d-flex gap-2">
+              <input type="text" id="inp-quick-todo" class="input flex-1" placeholder="Add a quick to-do task..." />
+              <button type="button" id="btn-add-quick-todo" class="button button-primary m-0"><i class="fa-solid fa-plus"></i> Add</button>
+            </div>
+          </div>
+          <div id="grid-todo" class="sxn-notes-grid"></div>
+        </div>
+
+        <!-- 3. MEDIA VAULT VIEW -->
+        <div id="view-media" style="display:none;">
+          <h3 class="mb-3"><i class="fa-solid fa-photo-film" style="color:var(--md-primary);"></i> Media Vault (Images, Audio &amp; Sketches)</h3>
+          <div id="grid-media" class="sxn-notes-grid"></div>
+        </div>
+
+        <!-- 4. ARCHIVE VIEW -->
+        <div id="view-archive" style="display:none;">
+          <h3 class="mb-3"><i class="fa-solid fa-box-archive" style="color:var(--md-primary);"></i> Archived Notes</h3>
+          <div id="grid-archive" class="sxn-notes-grid"></div>
+        </div>
+
+        <!-- 5. TRASH VIEW -->
+        <div id="view-trash" style="display:none;">
+          <div class="d-flex items-center justify-between mb-3">
+            <h3 class="m-0"><i class="fa-solid fa-trash-can" style="color:#ea0038;"></i> Trash Bin</h3>
+            <button type="button" id="btn-empty-trash" class="button button-sm button-danger">Empty Trash</button>
+          </div>
+          <div id="grid-trash" class="sxn-notes-grid"></div>
+        </div>
+
+        <!-- 6. SETTINGS VIEW -->
+        <div id="view-settings" style="display:none;">
+          <h3 class="mb-3"><i class="fa-solid fa-gear" style="color:var(--md-primary);"></i> Settings &amp; Optional Sync</h3>
+
+          <div class="card mb-3">
+            <h4 class="mb-2"><i class="fa-brands fa-google" style="color:var(--md-primary);"></i> Optional Google Drive Backup</h4>
+            <div id="g-logged-out">
+              <p class="text-sm mb-2">Login is 100% optional. All notes are already saved offline on your device.</p>
+              <button type="button" id="btn-g-signin" class="button button-primary"><i class="fa-brands fa-google"></i> Sign in with Google (Optional)</button>
+            </div>
+            <div id="g-logged-in" style="display:none;">
+              <div class="d-flex items-center justify-between flex-wrap gap-2 p-2 mb-2" style="background:var(--md-surface-variant);border-radius:10px;">
+                <div class="d-flex items-center gap-2">
+                  <img id="g-avatar" src="" alt="User" class="avatar avatar-md" />
+                  <div>
+                    <div id="g-name" style="font-weight:700;font-size:14px;">User</div>
+                    <div id="g-email" class="text-sm">email@gmail.com</div>
+                  </div>
+                </div>
+                <button type="button" id="btn-g-signout" class="button button-sm button-danger">Sign Out</button>
+              </div>
+              <div class="settings-row">
+                <div><div style="font-weight:600;font-size:13px;">Auto-Sync to Google Drive</div></div>
+                <label class="switch"><input type="checkbox" id="cfg-drive-auto" /><span class="slider"></span></label>
+              </div>
+              <div class="settings-row">
+                <div class="text-sm" id="g-sync-info">Last Synced: Never</div>
+                <button type="button" id="btn-g-sync-now" class="button button-sm button-primary">Sync Now</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div><div style="font-weight:600;font-size:13px;">AES Encryption Master Password</div></div>
+              <button type="button" id="btn-set-e2e" class="button button-sm button-secondary">Set Password</button>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <h4 class="mb-2"><i class="fa-solid fa-palette" style="color:var(--md-primary);"></i> App Themes &amp; Font Preferences</h4>
+            <div class="settings-row">
+              <span>App Theme</span>
+              <select id="cfg-theme" class="select" style="width:auto;">
+                <option value="light">Light Theme</option>
+                <option value="dark">Dark Theme</option>
+                <option value="red">Red Crimson Theme</option>
+                <option value="phonepe">PhonePe Purple Theme</option>
+                <option value="indian">Indian Tiranga Theme</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <span>Font Family</span>
+              <select id="cfg-font" class="select" style="width:auto;">
+                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                <option value="'Poppins', sans-serif">Poppins Modern</option>
+                <option value="'Outfit', sans-serif">Outfit Geometric</option>
+                <option value="'Merriweather', serif">Merriweather Serif</option>
+                <option value="'Playfair Display', serif">Playfair Editorial</option>
+                <option value="'JetBrains Mono', monospace">JetBrains Monospace</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <span>Font Size (<span id="cfg-size-lbl">15px</span>)</span>
+              <input type="range" id="cfg-size" min="13" max="22" value="15" style="width:120px;margin:0;" />
+            </div>
+            <div class="settings-row">
+              <span>Line Spacing</span>
+              <select id="cfg-spacing" class="select" style="width:auto;"><option value="1.35">Compact</option><option value="1.6">Normal</option><option value="1.95">Relaxed</option></select>
+            </div>
+            <div class="settings-row">
+              <span>Spell Check</span>
+              <label class="switch"><input type="checkbox" id="cfg-spell" checked="checked" /><span class="slider"></span></label>
+            </div>
+            <div class="settings-row">
+              <span>Default View</span>
+              <select id="cfg-view" class="select" style="width:auto;"><option value="grid">Grid View</option><option value="list">List View</option></select>
+            </div>
+            <div class="settings-row">
+              <span>Confirm Before Delete</span>
+              <label class="switch"><input type="checkbox" id="cfg-confirm-del" /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <h4 class="mb-2"><i class="fa-solid fa-shield-halved" style="color:var(--md-primary);"></i> Security &amp; Data Backup</h4>
+            <div class="settings-row">
+              <span>App Lock (4-Digit PIN)</span>
+              <button type="button" id="btn-set-pin" class="button button-sm button-primary">Set / Clear PIN</button>
+            </div>
+            <div class="settings-row">
+              <span>Offline Storage Used</span>
+              <span class="tag" id="cfg-storage-stat">0 KB</span>
+            </div>
+            <div class="btn-grid-2 mt-3 mb-2">
+              <button type="button" id="btn-exp-json" class="button button-primary"><i class="fa-solid fa-download"></i> Export .JSON</button>
+              <button type="button" id="btn-imp-json" class="button button-secondary"><i class="fa-solid fa-upload"></i> Import Backup</button>
+            </div>
+            <div class="btn-grid-2">
+              <button type="button" id="btn-exp-txt" class="button button-secondary">Export .TXT</button>
+              <button type="button" id="btn-exp-md" class="button button-secondary">Export .MD</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Action Button (+ New Note) -->
+<button type="button" class="sxn-fab" id="sxn-fab-new"><i class="fa-solid fa-plus"></i><span>New Note</span></button>
+
+<!-- Bottom Navigation Bar -->
+<div id="sxn-bnav">
+  <button type="button" class="sxn-bnav-item active" id="bnav-home" data-view="notes"><i class="fa-solid fa-house"></i><span>Home</span></button>
+  <button type="button" class="sxn-bnav-item" id="bnav-todo" data-view="todo"><i class="fa-solid fa-square-check"></i><span>To-do</span></button>
+  <button type="button" class="sxn-bnav-item" id="bnav-new"><i class="fa-solid fa-plus"></i><span>New Notes</span></button>
+  <button type="button" class="sxn-bnav-item" id="bnav-archive" data-view="archive"><i class="fa-solid fa-box-archive"></i><span>Archive</span></button>
+  <button type="button" class="sxn-bnav-item" id="bnav-settings" data-view="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+</div>
+
+<!-- FULLSCREEN STUDIO EDITOR (Keyboard Floating Dock) -->
+<div id="sxn-fs-editor">
+  <div class="fs-top">
+    <div class="d-flex items-center gap-2">
+      <button type="button" class="sxn-icon-btn" id="fs-btn-back"><i class="fa-solid fa-arrow-left"></i></button>
+      <select id="fs-sel-folder" class="select" style="width:auto;padding:5px 10px;font-size:12px;"></select>
+      <span class="text-sm" id="fs-save-lbl" style="color:var(--md-primary);font-weight:700;font-size:11px;">Offline Saved</span>
+    </div>
+    <div class="d-flex items-center gap-1">
+      <button type="button" class="sxn-icon-btn" id="fs-btn-pin" title="Pin Note"><i class="fa-solid fa-thumbtack"></i></button>
+      <button type="button" class="sxn-icon-btn" id="fs-btn-lock" title="Lock Note with PIN"><i class="fa-solid fa-lock"></i></button>
+    </div>
+  </div>
+
+  <!-- Complete Rich Formatting Ribbon -->
+  <div class="fs-ribbon" id="fs-ribbon">
+    <button type="button" class="rib-btn" data-cmd="undo" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+    <button type="button" class="rib-btn" data-cmd="redo" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+    <button type="button" class="rib-btn" data-cmd="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+    <button type="button" class="rib-btn" data-cmd="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+    <button type="button" class="rib-btn" data-cmd="underline" title="Underline"><i class="fa-solid fa-underline"></i></button>
+    <button type="button" class="rib-btn" data-cmd="strikeThrough" title="Strikethrough"><i class="fa-solid fa-strikethrough"></i></button>
+    <button type="button" class="rib-btn" id="fs-btn-list-cycle" title="Bullet Style (Dot -> 1,2,3 -> Roman)"><i class="fa-solid fa-list-ul"></i></button>
+    <button type="button" class="rib-btn" data-act="todo" title="To-Do Checkbox"><i class="fa-solid fa-square-check"></i></button>
+    <label class="rib-btn" title="Text Color"><i class="fa-solid fa-font" style="border-bottom:3px solid #ea0038;"></i><input type="color" id="fs-txt-color" value="#ea0038" style="position:absolute;opacity:0;inset:0;width:100%;height:100%;" /></label>
+    <label class="rib-btn" title="Text Highlight"><i class="fa-solid fa-highlighter" style="color:#f59e0b;"></i><input type="color" id="fs-bg-color" value="#fef08a" style="position:absolute;opacity:0;inset:0;width:100%;height:100%;" /></label>
+    <button type="button" class="rib-btn" id="fs-btn-align" title="Alignment"><i class="fa-solid fa-align-left"></i></button>
+    <button type="button" class="rib-btn" data-act="quote" title="Quoted Text"><i class="fa-solid fa-quote-right"></i></button>
+    <button type="button" class="rib-btn" data-act="break" title="Jump Break"><i class="fa-solid fa-scissors"></i></button>
+    <button type="button" class="rib-btn" data-act="link" title="Insert Link"><i class="fa-solid fa-link"></i></button>
+    <button type="button" class="rib-btn" data-act="image" title="Insert Image"><i class="fa-solid fa-image"></i></button>
+    <button type="button" class="rib-btn" data-act="emoji" title="Emoji"><i class="fa-regular fa-face-smile"></i></button>
+    <button type="button" class="rib-btn" data-act="sketch" title="Handwriting Sketch"><i class="fa-solid fa-pen-nib"></i></button>
+    <button type="button" class="rib-btn" id="fs-btn-rec" title="Voice Record"><i class="fa-solid fa-microphone"></i></button>
+    <button type="button" class="rib-btn" data-act="translate" title="Translate (En <-> Hi)"><i class="fa-solid fa-language"></i></button>
+    <button type="button" class="rib-btn" data-act="snippet" title="HTML / Code Snippet"><i class="fa-solid fa-code"></i></button>
+    <button type="button" class="rib-btn" data-cmd="removeFormat" title="Clear Formatting"><i class="fa-solid fa-eraser"></i></button>
+  </div>
+
+  <div class="fs-canvas" id="fs-canvas">
+    <div class="fs-inner">
+      <input type="text" class="fs-title" id="fs-inp-title" placeholder="Note Title..." />
+      <input type="text" id="fs-inp-tags" class="input mb-2" placeholder="Tags: #work, #ideas" style="padding:5px 10px;font-size:12px;background:rgba(255,255,255,0.5);" />
+      <div class="fs-editor-body" id="fs-inp-body" contenteditable="true" data-placeholder="Start writing your note... (Auto-saves offline without login)"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard-Floating Bottom Dock (Colors + 16 Patterns + Slim Export + Big Save) -->
+  <div id="fs-keyboard-dock">
+    <div class="fs-split-dock">
+      <div>
+        <div class="d-flex justify-between text-sm" style="font-size:10px;font-weight:700;">
+          <span>COLORS</span>
+          <label style="color:var(--md-primary);cursor:pointer;">+ Custom <input type="color" id="fs-custom-color" value="#ffffff" style="width:14px;height:14px;padding:0;border:none;" /></label>
+        </div>
+        <div class="fs-scroll-strip" id="fs-color-strip">
+          <div class="c-swatch selected" data-c=""><i class="fa-solid fa-ban"></i></div>
+          <div class="c-swatch note-color-yellow" data-c="yellow"></div>
+          <div class="c-swatch note-color-green" data-c="green"></div>
+          <div class="c-swatch note-color-blue" data-c="blue"></div>
+          <div class="c-swatch note-color-red" data-c="red"></div>
+          <div class="c-swatch note-color-purple" data-c="purple"></div>
+          <div class="c-swatch note-color-orange" data-c="orange"></div>
+          <div class="c-swatch note-color-teal" data-c="teal"></div>
+          <div class="c-swatch note-color-pink" data-c="pink"></div>
+          <div class="c-swatch note-color-lime" data-c="lime"></div>
+          <div class="c-swatch note-color-indigo" data-c="indigo"></div>
+          <div class="c-swatch note-color-amber" data-c="amber"></div>
+          <div class="c-swatch note-color-cyan" data-c="cyan"></div>
+          <div class="c-swatch note-color-mint" data-c="mint"></div>
+          <div class="c-swatch note-color-peach" data-c="peach"></div>
+          <div class="c-swatch note-color-lavender" data-c="lavender"></div>
+          <div class="c-swatch note-color-rose" data-c="rose"></div>
+        </div>
+      </div>
+      <div>
+        <div class="text-sm" style="font-size:10px;font-weight:700;">PATTERNS (16)</div>
+        <div class="fs-scroll-strip" id="fs-pattern-strip">
+          <div class="p-swatch selected" data-p=""><i class="fa-regular fa-square"></i></div>
+          <div class="p-swatch note-pattern-lined" data-p="lined"></div>
+          <div class="p-swatch note-pattern-margin" data-p="margin"></div>
+          <div class="p-swatch note-pattern-grid" data-p="grid"></div>
+          <div class="p-swatch note-pattern-dots" data-p="dots"></div>
+          <div class="p-swatch note-pattern-diagonal" data-p="diagonal"></div>
+          <div class="p-swatch note-pattern-checker" data-p="checker"></div>
+          <div class="p-swatch note-pattern-symbols" data-p="symbols"></div>
+          <div class="p-swatch note-pattern-rainbow" data-p="rainbow"></div>
+          <div class="p-swatch note-pattern-sunset" data-p="sunset"></div>
+          <div class="p-swatch note-pattern-ocean" data-p="ocean"></div>
+          <div class="p-swatch note-pattern-mintwave" data-p="mintwave"></div>
+          <div class="p-swatch note-pattern-confetti" data-p="confetti"></div>
+          <div class="p-swatch note-pattern-blueprint" data-p="blueprint"></div>
+          <div class="p-swatch note-pattern-honeycomb" data-p="honeycomb"></div>
+          <div class="p-swatch note-pattern-zigzag" data-p="zigzag"></div>
+          <div class="p-swatch note-pattern-aurora" data-p="aurora"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fs-foot">
+      <div class="text-sm" id="fs-word-stat" style="font-weight:600;font-size:11px;">0w • 0c</div>
+      <div class="fs-foot-btns">
+        <button type="button" class="button button-secondary btn-slim-exp" id="fs-exp-txt">.TXT</button>
+        <button type="button" class="button button-secondary btn-slim-exp" id="fs-exp-md">.MD</button>
+        <button type="button" class="button button-secondary btn-slim-exp" id="fs-exp-pdf">.PDF</button>
+        <button type="button" class="button button-primary btn-big-save" id="fs-btn-save"><i class="fa-solid fa-check"></i> Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals & Hidden Inputs -->
+<input type="file" id="inp-file-img" accept="image/*" style="display:none;" />
+<input type="file" id="inp-file-imp" accept=".json,.txt,.md" style="display:none;" />
+<div id="sxn-print-box" style="display:none;"></div>
+
+<div class="sxn-modal" id="mod-sketch">
+  <div class="sxn-modal-card">
+    <h4 class="mb-2"><i class="fa-solid fa-pen-nib"></i> Handwriting &amp; Sketch Pad</h4>
+    <div class="d-flex justify-between items-center mb-2">
+      <input type="color" id="sk-color" value="#111b21" />
+      <button type="button" id="sk-clear" class="button button-sm button-secondary">Clear</button>
+    </div>
+    <canvas id="sk-canvas" width="500" height="240" style="width:100%;height:210px;border:1px solid #ccc;border-radius:8px;background:#fff;touch-action:none;"></canvas>
+    <div class="btn-grid-2 mt-2">
+      <button type="button" id="sk-cancel" class="button button-secondary">Cancel</button>
+      <button type="button" id="sk-insert" class="button button-primary">Attach Sketch</button>
+    </div>
+  </div>
+</div>
+
+<div class="sxn-modal" id="mod-share">
+  <div class="sxn-modal-card text-center">
+    <h4 class="mb-2"><i class="fa-solid fa-share-nodes"></i> Share Note as Image Card</h4>
+    <img id="sh-img-prev" src="" alt="Card" style="max-width:100%;max-height:300px;border-radius:10px;margin-bottom:12px;" />
+    <div class="btn-grid-2">
+      <button type="button" id="sh-close" class="button button-secondary">Close</button>
+      <button type="button" id="sh-download" class="button button-primary"><i class="fa-brands fa-whatsapp"></i> Download / Share</button>
+    </div>
+  </div>
+</div>
+
+<div class="sxn-modal" id="mod-guide">
+  <div class="sxn-modal-card" style="max-width:600px;">
+    <div class="d-flex justify-between items-center mb-3">
+      <h4 class="m-0">How to Use &amp; FAQs</h4>
+      <button type="button" id="gd-close" class="button button-sm button-secondary">Close</button>
+    </div>
+    <div class="steps-container mb-3">
+      <div class="step-card"><div class="step-badge">1</div><div class="step-title"><i class="fa-solid fa-wifi"></i> 100% Offline PWA</div><p class="step-description">Bina login kiye bhi sabhi notes offline save hote hain aur Home par Pinned aur Saved sections me dikhte hain.</p></div>
+      <div class="step-card"><div class="step-badge">2</div><div class="step-title"><i class="fa-solid fa-keyboard"></i> Floating Keyboard Dock</div><p class="step-description">Typing ke waqt mobile keyboard open hone par Color, 16 Patterns aur Save button keyboard ke upar float karte hain.</p></div>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item active"><div class="faq-question"><span>Themes aur Fonts kaise change karein?</span><i class="fa-solid fa-chevron-down faq-icon"></i></div><div class="faq-answer">Settings me jakar Light, Dark, Red Crimson, PhonePe Purple, ya Indian Tiranga theme aur 6+ fonts me se koi bhi chunein.</div></div>
+      <div class="faq-item"><div class="faq-question"><span>Save button dabane par kya hota hai?</span><i class="fa-solid fa-chevron-down faq-icon"></i></div><div class="faq-answer">Save button par click karte hi note offline save hokar aap seedha Home screen par wapas aa jate hain.</div></div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+//<![CDATA[
+(function() {
+  var GOOGLE_CLIENT_ID = "620960340558-ditpfmp02g5hubqeuulfs846t10m17ab.apps.googleusercontent.com";
+  var GOOGLE_SCOPES = "https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email";
+
+  var notes = [];
+  var folders = ["General", "Personal", "Work", "Ideas"];
+  var settings = {
+    theme: "light",
+    font: "'Plus Jakarta Sans', sans-serif",
+    size: 15,
+    spacing: "1.6",
+    spell: true,
+    view: "grid",
+    confirmDel: false,
+    pin: "",
+    driveAuto: false,
+    e2e: ""
+  };
+  var gAuth = { token: "", profile: null, lastSync: "" };
+
+  var currentView = "notes";
+  var catFilter = "All";
+  var folderFilter = "";
+  var tagFilter = "";
+  var sortOrder = "updated";
+  var isList = false;
+
+  var editId = null;
+  var curColor = "";
+  var curCustomColor = "";
+  var curPattern = "";
+  var curPinned = false;
+  var curLock = "";
+  var bulletStep = 0;
+  var alignStep = 0;
+  var saveTimer = null;
+  var mediaRec = null;
+  var audioChunks = [];
+  var shareImgUrl = "";
+  var deferredPwaPrompt = null;
+
+  var COLOR_HEX = {
+    "": "#ffffff", yellow: "#fff176", green: "#81c784", blue: "#64b5f6", red: "#e57373",
+    purple: "#ba68c8", orange: "#ffb74d", teal: "#4db6ac", pink: "#f06292",
+    lime: "#dce775", indigo: "#7986cb", amber: "#ffd54f", cyan: "#4dd0e1",
+    mint: "#a7f3d0", peach: "#fed7aa", lavender: "#ddd6fe", rose: "#fecdd3"
+  };
+
+  var TEMPLATES = {
+    meeting: { title: "Meeting Notes", folder: "Work", tags: "#meeting, #work", color: "blue", pattern: "lined", body: "<b>Agenda:</b><div class='sx-todo-row'><input type='checkbox'/><span>Review tasks</span></div>" },
+    journal: { title: "Daily Journal", folder: "Personal", tags: "#journal", color: "yellow", pattern: "margin", body: "<b>Today's Focus:</b><br>- " },
+    expense: { title: "Expense Tracker", folder: "Personal", tags: "#budget", color: "green", pattern: "grid", body: "<b>Expenses:</b><br>• Bills: ₹0<br>• Groceries: ₹0" },
+    project: { title: "Project Plan", folder: "Ideas", tags: "#ideas", color: "purple", pattern: "dots", body: "<b>Milestones:</b><div class='sx-todo-row'><input type='checkbox'/><span>Launch MVP</span></div>" }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  // Portal Sidebar, Veil, Fullscreen Editor & Modals directly to document.body (Fixes z-index freeze)
+  ["sxn-veil", "sxn-fs-editor", "mod-sketch", "mod-share", "mod-guide"].forEach(function(id) {
+    if ($(id)) document.body.appendChild($(id));
+  });
+
+  function syncSidebarPortal() {
+    var sb = $("sxn-sidebar");
+    var root = $("sxn-app-root");
+    if (!sb || !root) return;
+    if (window.innerWidth <= 900) {
+      if (sb.parentNode !== document.body) document.body.appendChild(sb);
+    } else {
+      closeDrawer();
+      if (sb.parentNode !== root) root.insertBefore(sb, root.firstChild);
+    }
+  }
+
+  // Mobile Keyboard Floating Height Adjustment (visualViewport API)
+    function syncKeyboardViewport() {
+    var fsEd = $("sxn-fs-editor");
+    if (!fsEd || !fsEd.classList.contains("open")) return;
+    if (window.visualViewport) {
+      var vv = window.visualViewport;
+      fsEd.style.top = vv.offsetTop + "px";
+      fsEd.style.height = vv.height + "px";
+      fsEd.style.bottom = "auto";
+    } else {
+      fsEd.style.top = "0px";
+      fsEd.style.bottom = "0px";
+      fsEd.style.height = "100dvh";
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncKeyboardViewport);
+    window.visualViewport.addEventListener("scroll", syncKeyboardViewport);
+  }
+
+  // PWA Manifest & Offline Service Worker
+  function initPwaOffline() {
+    var iconSvg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%23008069'/><rect x='116' y='96' width='280' height='320' rx='36' fill='%23ffffff'/></svg>";
+    var iconUrl = "data:image/svg+xml;charset=utf-8," + iconSvg;
+    var manifest = {
+      name: "SagarX Notes Pro",
+      short_name: "SagarX Notes",
+      start_url: location.href,
+      display: "standalone",
+      background_color: "#efeae2",
+      theme_color: "#008069",
+      icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+    };
+    try {
+      var mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      if ($("sxn-pwa-manifest")) $("sxn-pwa-manifest").setAttribute("href", URL.createObjectURL(mBlob));
+    } catch (e) {}
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      if ($("btn-install-pwa")) $("btn-install-pwa").classList.remove("hidden");
+    });
+
+    if ($("btn-install-pwa")) {
+      $("btn-install-pwa").onclick = function() {
+        if (!deferredPwaPrompt) return;
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt.userChoice.then(function() {
+          deferredPwaPrompt = null;
+          $("btn-install-pwa").classList.add("hidden");
+        });
+      };
+    }
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      var swCode = "const C='sxn-offline-v6';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll([location.href,'https://thesaaagar.github.io/thesaaagar/gome.css','https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'])).catch(()=>{}));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl)).catch(()=>{});return res;}).catch(()=>caches.match(e.request))));});";
+      try {
+        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }))).catch(function() {});
+      } catch (e) {}
+    }
+  }
+
+  function toast(msg) {
+    var d = document.createElement("div");
+    d.textContent = msg;
+    d.style.cssText = "position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#111b21;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:200000;box-shadow:0 4px 14px rgba(0,0,0,0.3);border-left:4px solid #00a884;";
+    document.body.appendChild(d);
+    setTimeout(function() { if (d.parentNode) d.parentNode.removeChild(d); }, 2500);
+  }
+
+  function loadOfflineData() {
+    try {
+      var n = localStorage.getItem("sxn_notes_v1");
+      if (n) notes = JSON.parse(n) || [];
+      var f = localStorage.getItem("sxn_folders_v1");
+      if (f) folders = JSON.parse(f) || folders;
+      var s = localStorage.getItem("sxn_settings_v1");
+      if (s) Object.assign(settings, JSON.parse(s));
+      var g = localStorage.getItem("sxn_gauth_v1");
+      if (g) Object.assign(gAuth, JSON.parse(g));
+    } catch (e) {}
+  }
+
+  function saveOfflineData(tryCloud) {
+    try {
+      localStorage.setItem("sxn_notes_v1", JSON.stringify(notes));
+      localStorage.setItem("sxn_folders_v1", JSON.stringify(folders));
+      localStorage.setItem("sxn_settings_v1", JSON.stringify(settings));
+      var kb = (new Blob([JSON.stringify(notes)]).size / 1024).toFixed(1);
+      if ($("cfg-storage-stat")) $("cfg-storage-stat").textContent = kb + " KB Offline";
+    } catch (e) {
+      toast("Storage warning: media too large");
+    }
+    if (tryCloud && settings.driveAuto && gAuth.token && navigator.onLine) {
+      syncDrive(true);
+    }
+  }
+
+  function applySettings() {
+    document.body.classList.remove("sxt-dark-mode", "theme-red", "theme-phonepe", "theme-indian");
+    if (settings.theme === "dark") document.body.classList.add("sxt-dark-mode");
+    else if (settings.theme === "red") document.body.classList.add("theme-red");
+    else if (settings.theme === "phonepe") document.body.classList.add("theme-phonepe");
+    else if (settings.theme === "indian") document.body.classList.add("theme-indian");
+
+    document.documentElement.style.setProperty("--editor-font-family", settings.font);
+    document.documentElement.style.setProperty("--editor-font-size", settings.size + "px");
+    document.documentElement.style.setProperty("--editor-line-height", settings.spacing);
+    $("fs-inp-body").setAttribute("spellcheck", settings.spell ? "true" : "false");
+
+    isList = (settings.view === "list");
+    updateGridMode();
+
+    $("cfg-theme").value = settings.theme;
+    $("cfg-font").value = settings.font;
+    $("cfg-size").value = settings.size;
+    $("cfg-size-lbl").textContent = settings.size + "px";
+    $("cfg-spacing").value = settings.spacing;
+    $("cfg-spell").checked = settings.spell;
+    $("cfg-view").value = settings.view;
+    $("cfg-confirm-del").checked = settings.confirmDel;
+    $("cfg-drive-auto").checked = settings.driveAuto;
+  }
+
+  function updateGridMode() {
+    ["grid-pinned", "grid-regular", "grid-archive", "grid-trash"].forEach(function(id) {
+      if ($(id)) $(id).classList.toggle("list-mode", isList);
+    });
+    $("btn-toggle-grid").innerHTML = isList ? '<i class="fa-solid fa-table-cells-large"></i>' : '<i class="fa-solid fa-list"></i>';
+  }
+
+  function switchView(v) {
+    currentView = v;
+    ["notes", "todo", "media", "archive", "trash", "settings"].forEach(function(name) {
+      $("view-" + name).style.display = (name === v) ? "block" : "none";
+    });
+    document.querySelectorAll(".sxn-nav-btn").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-view") === v);
+    });
+    document.querySelectorAll(".sxn-bnav-item").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-view") === v);
+    });
+    $("btn-top-trash").classList.toggle("active", v === "trash");
+
+    if (v === "notes") renderAllNotes();
+    if (v === "todo") renderTodoNotes();
+    if (v === "media") renderMediaVault();
+  }
+
+  function renderFoldersAndTags() {
+    var fHtml = '<button type="button" class="sxn-nav-btn ' + (folderFilter === "" ? "active" : "") + '" data-f=""><span><i class="fa-solid fa-folder-open" style="width:16px;"></i> All Folders</span></button>';
+    folders.forEach(function(f) {
+      fHtml += '<button type="button" class="sxn-nav-btn ' + (folderFilter === f ? "active" : "") + '" data-f="' + f + '"><span><i class="fa-solid fa-folder" style="width:16px;color:var(--md-primary);"></i> ' + f + '</span></button>';
+    });
+    $("sb-folders-box").innerHTML = fHtml;
+    $("sb-folders-box").querySelectorAll("[data-f]").forEach(function(btn) {
+      btn.onclick = function() {
+        folderFilter = this.getAttribute("data-f");
+        closeDrawer();
+        switchView("notes");
+      };
+    });
+
+    $("fs-sel-folder").innerHTML = folders.map(function(f) {
+      return '<option value="' + f + '">' + f + '</option>';
+    }).join("");
+
+    var tagCounts = {};
+    notes.forEach(function(n) {
+      if (!n.isTrashed && Array.isArray(n.tags)) {
+        n.tags.forEach(function(t) { if (t) tagCounts[t] = (tagCounts[t] || 0) + 1; });
+      }
+    });
+    var tKeys = Object.keys(tagCounts);
+    $("sb-tags-box").innerHTML = tKeys.length === 0
+      ? '<span class="text-sm">No #tags yet</span>'
+      : tKeys.map(function(t) {
+          return '<span class="chip ' + (tagFilter === t ? "chip-active" : "") + '" data-t="' + t + '" style="height:24px;font-size:11px;padding:0 9px;">' + t + ' (' + tagCounts[t] + ')</span>';
+        }).join("");
+
+    $("sb-tags-box").querySelectorAll("[data-t]").forEach(function(c) {
+      c.onclick = function() {
+        var clicked = this.getAttribute("data-t");
+        tagFilter = (tagFilter === clicked) ? "" : clicked;
+        closeDrawer();
+        switchView("notes");
+      };
+    });
+  }
+
+  function renderAllNotes() {
+    renderFoldersAndTags();
+    var q = ($("sxn-search").value || "").toLowerCase();
+
+    var active = notes.filter(function(n) { return !n.isArchived && !n.isTrashed; });
+    var archived = notes.filter(function(n) { return n.isArchived && !n.isTrashed; });
+    var trashed = notes.filter(function(n) { return n.isTrashed; });
+
+    $("cnt-notes").textContent = active.length;
+    $("cnt-archive").textContent = archived.length;
+    $("cnt-trash").textContent = trashed.length;
+    $("cnt-todo").textContent = active.filter(function(n) { return (n.body || "").indexOf("sx-todo-row") !== -1; }).length;
+
+    var mCount = 0;
+    active.forEach(function(n) {
+      var i = (n.body || "").match(/<img/g);
+      var a = (n.body || "").match(/<audio/g);
+      mCount += (i ? i.length : 0) + (a ? a.length : 0);
+    });
+    $("cnt-media").textContent = mCount;
+
+    var filtered = active.filter(function(n) {
+      if (catFilter === "Pinned" && !n.isPinned) return false;
+      if (catFilter !== "All" && catFilter !== "Pinned" && (n.folder || "General") !== catFilter) return false;
+      if (folderFilter && (n.folder || "General") !== folderFilter) return false;
+      if (tagFilter && (!Array.isArray(n.tags) || n.tags.indexOf(tagFilter) === -1)) return false;
+      if (q) {
+        var inTitle = (n.title || "").toLowerCase().indexOf(q) !== -1;
+        var inBody = (n.body || "").toLowerCase().indexOf(q) !== -1;
+        var inTags = Array.isArray(n.tags) && n.tags.join(" ").toLowerCase().indexOf(q) !== -1;
+        if (!inTitle && !inBody && !inTags) return false;
+      }
+      return true;
+    });
+
+    filtered.sort(function(a, b) {
+      if (sortOrder === "created") return new Date(b.createdAt) - new Date(a.createdAt);
+      if (sortOrder === "title") return (a.title || "").localeCompare(b.title || "");
+      return new Date(b.updatedAt) - new Date(a.updatedAt);
+    });
+
+    var pinnedList = filtered.filter(function(n) { return n.isPinned; });
+    var regularList = filtered.filter(function(n) { return !n.isPinned; });
+
+    if (pinnedList.length > 0) {
+      $("sec-pinned").style.display = "block";
+      $("grid-pinned").innerHTML = pinnedList.map(buildCardHTML).join("");
+    } else {
+      $("sec-pinned").style.display = "none";
+    }
+
+    if (regularList.length > 0) {
+      $("grid-regular").innerHTML = regularList.map(buildCardHTML).join("");
+      $("empty-notes").style.display = "none";
+    } else {
+      $("grid-regular").innerHTML = "";
+      $("empty-notes").style.display = pinnedList.length > 0 ? "none" : "flex";
+    }
+
+    $("grid-archive").innerHTML = archived.map(buildCardHTML).join("");
+    $("grid-trash").innerHTML = trashed.map(buildCardHTML).join("");
+    bindCardActions();
+  }
+
+  function buildCardHTML(n) {
+    var cCls = (!n.customColor && n.color) ? " note-color-" + n.color : "";
+    var pCls = n.pattern ? " note-pattern-" + n.pattern : "";
+    var cSty = n.customColor ? ' style="background:' + n.customColor + ' !important;"' : "";
+    var pinSty = n.isPinned ? ' style="background:var(--md-primary);color:#fff;"' : "";
+
+    var topIcons = n.isTrashed
+      ? '<div class="sxn-card-actions"><button type="button" class="sxn-mini-btn act-restore" title="Restore"><i class="fa-solid fa-rotate-left"></i></button><button type="button" class="sxn-mini-btn act-perm" title="Delete Forever"><i class="fa-solid fa-xmark"></i></button></div>'
+      : '<div class="sxn-card-actions"><button type="button" class="sxn-mini-btn act-share" title="Share PNG Card"><i class="fa-solid fa-share-nodes"></i></button><button type="button" class="sxn-mini-btn act-pin"' + pinSty + ' title="Pin"><i class="fa-solid fa-thumbtack"></i></button><button type="button" class="sxn-mini-btn act-arch" title="Archive"><i class="fa-solid fa-box-archive"></i></button><button type="button" class="sxn-mini-btn act-del" title="Trash"><i class="fa-solid fa-trash"></i></button></div>';
+
+    var bodyView = n.lockPin
+      ? '<div class="p-3 text-center"><i class="fa-solid fa-lock"></i> Locked Note (Tap to open)</div>'
+      : (n.body || "");
+
+    var tagsView = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;"><span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(0,0,0,0.08);font-weight:700;">' + (n.folder || "General") + '</span>';
+    if (Array.isArray(n.tags)) {
+      n.tags.forEach(function(t) { tagsView += '<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(0,0,0,0.08);">' + t + '</span>'; });
+    }
+    tagsView += '</div>';
+
+    return '<div class="sxn-card' + cCls + pCls + '" data-id="' + n.id + '"' + cSty + '>' +
+      (n.isPinned ? '<span style="position:absolute;top:10px;left:12px;color:var(--md-primary);font-size:12px;"><i class="fa-solid fa-thumbtack"></i></span>' : '') +
+      topIcons +
+      '<div><div class="sxn-card-title">' + (n.title || "Untitled Note") + '</div>' + tagsView + '<div class="sxn-card-body">' + bodyView + '</div></div>' +
+      '<div class="sxn-card-foot">Saved: ' + new Date(n.updatedAt).toLocaleDateString() + '</div>' +
+    '</div>';
+  }
+
+  function bindCardActions() {
+    document.querySelectorAll(".sx-todo-row input[type='checkbox']").forEach(function(chk) {
+      chk.onclick = function(e) {
+        e.stopPropagation();
+        var row = this.closest(".sx-todo-row");
+        if (row) row.classList.toggle("done", this.checked);
+        var card = this.closest(".sxn-card");
+        if (card) {
+          var obj = notes.find(function(x) { return x.id === card.getAttribute("data-id"); });
+          if (obj) { obj.body = card.querySelector(".sxn-card-body").innerHTML; saveOfflineData(true); }
+        }
+      };
+    });
+
+    document.querySelectorAll(".act-pin").forEach(function(b) {
+      b.onclick = function(e) {
+        e.stopPropagation();
+        var id = this.closest(".sxn-card").getAttribute("data-id");
+        var obj = notes.find(function(x) { return x.id === id; });
+        if (obj) { obj.isPinned = !obj.isPinned; saveOfflineData(true); renderAllNotes(); toast(obj.isPinned ? "Pinned to Home!" : "Unpinned"); }
+      };
+    });
+
+    document.querySelectorAll(".act-arch").forEach(function(b) {
+      b.onclick = function(e) {
+        e.stopPropagation();
+        var id = this.closest(".sxn-card").getAttribute("data-id");
+        var obj = notes.find(function(x) { return x.id === id; });
+        if (obj) { obj.isArchived = !obj.isArchived; if (obj.isArchived) obj.isPinned = false; saveOfflineData(true); renderAllNotes(); toast("Archive updated"); }
+      };
+    });
+
+    document.querySelectorAll(".act-del").forEach(function(b) {
+      b.onclick = function(e) {
+        e.stopPropagation();
+        if (settings.confirmDel && !confirm("Move note to Trash?")) return;
+        var id = this.closest(".sxn-card").getAttribute("data-id");
+        var obj = notes.find(function(x) { return x.id === id; });
+        if (obj) { obj.isTrashed = true; obj.isPinned = false; saveOfflineData(true); renderAllNotes(); toast("Moved to Trash"); }
+      };
+    });
+
+    document.querySelectorAll(".act-restore").forEach(function(b) {
+      b.onclick = function(e) {
+        e.stopPropagation();
+        var id = this.closest(".sxn-card").getAttribute("data-id");
+        var obj = notes.find(function(x) { return x.id === id; });
+        if (obj) { obj.isTrashed = false; saveOfflineData(true); renderAllNotes(); toast("Note restored!"); }
+      };
+    });
+
+    document.querySelectorAll(".act-perm").forEach(function(b) {
+      b.onclick = function(e) {
+        e.stopPropagation();
+        var id = this.closest(".sxn-card").getAttribute("data-id");
+        notes = notes.filter(function(x) { return x.id !== id; });
+        saveOfflineData(true);
+        renderAllNotes();
+        toast("Permanently deleted");
+      };
+    });
+
+    document.querySelectorAll(".act-share").forEach(function(b) {
+      b.onclick = function(e) {
+        e.stopPropagation();
+        var id = this.closest(".sxn-card").getAttribute("data-id");
+        var obj = notes.find(function(x) { return x.id === id; });
+        if (obj) generateShareCard(obj);
+      };
+    });
+
+    document.querySelectorAll(".sxn-card").forEach(function(card) {
+      card.onclick = function(e) {
+        if (e.target.closest("button") || e.target.closest("a") || e.target.closest("audio") || e.target.closest("input")) return;
+        var id = this.getAttribute("data-id");
+        var obj = notes.find(function(x) { return x.id === id; });
+        if (obj && !obj.isTrashed) openEditor(obj, null);
+      };
+    });
+  }
+
+  function renderTodoNotes() {
+    var list = notes.filter(function(n) { return !n.isTrashed && (n.body || "").indexOf("sx-todo-row") !== -1; });
+    $("grid-todo").innerHTML = list.map(buildCardHTML).join("");
+    bindCardActions();
+  }
+
+  function renderMediaVault() {
+    var html = "";
+    notes.forEach(function(n) {
+      if (n.isTrashed) return;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = n.body || "";
+      tmp.querySelectorAll("img").forEach(function(img) {
+        html += '<div class="sxn-card"><img src="' + img.src + '" style="width:100%;height:140px;object-fit:contain;"/><div class="text-sm font-bold mt-2">' + (n.title || "Image") + '</div></div>';
+      });
+      tmp.querySelectorAll("audio").forEach(function(aud) {
+        html += '<div class="sxn-card"><div class="text-sm font-bold mb-2"><i class="fa-solid fa-microphone"></i> ' + (n.title || "Voice Note") + '</div><audio controls src="' + aud.src + '" style="width:100%;"></audio></div>';
+      });
+    });
+    $("grid-media").innerHTML = html || '<div class="card text-center">No media attachments yet.</div>';
+  }
+
+  // Fullscreen Editor
+  function openEditor(noteObj, tplObj) {
+    bulletStep = 0;
+    alignStep = 0;
+    if (noteObj) {
+      if (noteObj.lockPin) {
+        var p = prompt("Enter 4-digit Note PIN:");
+        if (p !== noteObj.lockPin) { toast("Wrong PIN!"); return; }
+      }
+      editId = noteObj.id;
+      $("fs-inp-title").value = noteObj.title || "";
+      $("fs-inp-body").innerHTML = noteObj.body || "";
+      $("fs-inp-tags").value = Array.isArray(noteObj.tags) ? noteObj.tags.join(", ") : "";
+      $("fs-sel-folder").value = noteObj.folder || "General";
+      curColor = noteObj.color || "";
+      curCustomColor = noteObj.customColor || "";
+      curPattern = noteObj.pattern || "";
+      curPinned = !!noteObj.isPinned;
+      curLock = noteObj.lockPin || "";
+    } else {
+      editId = "note_" + Date.now();
+      $("fs-inp-title").value = tplObj ? tplObj.title : "";
+      $("fs-inp-body").innerHTML = tplObj ? tplObj.body : "";
+      $("fs-inp-tags").value = tplObj ? tplObj.tags : "";
+      $("fs-sel-folder").value = tplObj ? tplObj.folder : (folderFilter || "General");
+      curColor = tplObj ? tplObj.color : "";
+      curCustomColor = "";
+      curPattern = tplObj ? tplObj.pattern : "";
+      curPinned = false;
+      curLock = "";
+    }
+    syncEditorVisuals();
+    updateWordCount();
+    $("sxn-fs-editor").classList.add("open");
+    syncKeyboardViewport();
+    setTimeout(function() { $("fs-inp-title").focus(); }, 60);
+  }
+
+  function syncEditorVisuals() {
+    var cv = $("fs-canvas");
+    cv.className = "fs-canvas";
+    cv.style.backgroundColor = curCustomColor || "";
+    if (!curCustomColor && curColor) cv.classList.add("note-color-" + curColor);
+    if (curPattern) cv.classList.add("note-pattern-" + curPattern);
+
+    document.querySelectorAll("#fs-color-strip .c-swatch").forEach(function(el) {
+      el.classList.toggle("selected", !curCustomColor && el.getAttribute("data-c") === curColor);
+    });
+    document.querySelectorAll("#fs-pattern-strip .p-swatch").forEach(function(el) {
+      el.classList.toggle("selected", el.getAttribute("data-p") === curPattern);
+    });
+    $("fs-btn-pin").classList.toggle("active", curPinned);
+    $("fs-btn-lock").classList.toggle("active", !!curLock);
+  }
+
+  function saveEditorNote(isManual) {
+    var title = $("fs-inp-title").value.trim();
+    var body = $("fs-inp-body").innerHTML.trim();
+    var plain = ($("fs-inp-body").innerText || "").trim();
+
+    if (!title && !plain && body.indexOf("<img") === -1 && body.indexOf("<audio") === -1) {
+      if (isManual) toast("Write something first");
+      return;
+    }
+
+    var tags = ($("fs-inp-tags").value || "").split(",").map(function(t) {
+      var s = t.trim();
+      return s ? (s.charAt(0) === "#" ? s : "#" + s) : "";
+    }).filter(Boolean);
+
+    var now = new Date().toISOString();
+    var idx = notes.findIndex(function(n) { return n.id === editId; });
+    if (idx !== -1) {
+      notes[idx].title = title;
+      notes[idx].body = body;
+      notes[idx].folder = $("fs-sel-folder").value || "General";
+      notes[idx].tags = tags;
+      notes[idx].color = curColor;
+      notes[idx].customColor = curCustomColor;
+      notes[idx].pattern = curPattern;
+      notes[idx].isPinned = curPinned;
+      notes[idx].lockPin = curLock;
+      notes[idx].updatedAt = now;
+    } else {
+      notes.unshift({
+        id: editId,
+        title: title,
+        body: body,
+        folder: $("fs-sel-folder").value || "General",
+        tags: tags,
+        color: curColor,
+        customColor: curCustomColor,
+        pattern: curPattern,
+        isPinned: curPinned,
+        lockPin: curLock,
+        isArchived: false,
+        isTrashed: false,
+        createdAt: now,
+        updatedAt: now
+      });
+    }
+
+    $("fs-save-lbl").textContent = "Offline Saved";
+    saveOfflineData(isManual);
+    renderAllNotes();
+  }
+
+    function updateWordCount() {
+    var t = ($("fs-inp-body").innerText || "").trim();
+    var w = t ? t.split(/\s+/).length : 0;
+    $("fs-word-stat").textContent = w + "w \u2022 " + t.length + "c";
+  }
+
+
+  function insertAtCursor(html) {
+    var ed = $("fs-inp-body");
+    ed.focus();
+    document.execCommand("insertHTML", false, html);
+    updateWordCount();
+    saveEditorNote(false);
+  }
+
+  function generateShareCard(n) {
+    var c = document.createElement("canvas");
+    c.width = 900; c.height = 900;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = n.customColor || COLOR_HEX[n.color || ""] || "#ffffff";
+    ctx.fillRect(0, 0, 900, 900);
+    ctx.strokeStyle = "rgba(0,0,0,0.15)";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(36, 36, 828, 828);
+    ctx.fillStyle = "#008069";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText((n.folder || "General").toUpperCase(), 70, 95);
+    ctx.fillStyle = "#111b21";
+    ctx.font = "bold 42px sans-serif";
+    ctx.fillText((n.title || "Untitled Note").substring(0, 32), 70, 165);
+
+    var tmp = document.createElement("div");
+    tmp.innerHTML = n.body || "";
+    var words = (tmp.innerText || "").split(/\s+/);
+    ctx.font = "28px sans-serif";
+    var line = "", y = 240;
+    for (var i = 0; i < words.length; i++) {
+      var test = line + words[i] + " ";
+      if (ctx.measureText(test).width > 750 && i > 0) {
+        ctx.fillText(line, 70, y);
+        line = words[i] + " ";
+        y += 46;
+        if (y > 760) break;
+      } else { line = test; }
+    }
+    if (y <= 760) ctx.fillText(line, 70, y);
+    ctx.fillStyle = "#008069";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText("SagarX Notes Pro • " + new Date(n.updatedAt).toLocaleDateString(), 70, 830);
+
+    shareImgUrl = c.toDataURL("image/png");
+    $("sh-img-prev").src = shareImgUrl;
+    $("mod-share").classList.add("open");
+  }
+
+  function closeDrawer() {
+    $("sxn-sidebar").classList.remove("open");
+    $("sxn-veil").classList.remove("open");
+  }
+
+  function renderGoogleUI() {
+    if (gAuth.profile) {
+      $("g-logged-out").style.display = "none";
+      $("g-logged-in").style.display = "block";
+      $("g-avatar").src = gAuth.profile.picture || "";
+      $("g-name").textContent = gAuth.profile.name || "Google User";
+      $("g-email").textContent = gAuth.profile.email || "";
+      $("g-sync-info").textContent = "Last Synced: " + (gAuth.lastSync || "Ready");
+      $("sync-badge-txt").textContent = "Drive Connected";
+    } else {
+      $("g-logged-in").style.display = "none";
+      $("g-logged-out").style.display = "block";
+      $("sync-badge-txt").textContent = "Offline Saved";
+    }
+  }
+
+  function syncDrive(silent) {
+    if (!gAuth.token || !navigator.onLine) return;
+    $("sync-badge-txt").textContent = "Syncing...";
+    fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='sagarx_notes.json'", {
+      headers: { Authorization: "Bearer " + gAuth.token }
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      var file = (res.files && res.files[0]) ? res.files[0] : null;
+      var meta = { name: "sagarx_notes.json", parents: file ? undefined : ["appDataFolder"] };
+      var boundary = "-------314159265358979323846";
+      var body = "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + JSON.stringify(meta) + "\r\n--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" + JSON.stringify({ notes: notes, folders: folders }) + "\r\n--" + boundary + "--";
+      var url = file ? "https://www.googleapis.com/upload/drive/v3/files/" + file.id + "?uploadType=multipart" : "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
+      return fetch(url, {
+        method: file ? "PATCH" : "POST",
+        headers: { Authorization: "Bearer " + gAuth.token, "Content-Type": 'multipart/related; boundary="' + boundary + '"' },
+        body: body
+      });
+    }).then(function() {
+      gAuth.lastSync = new Date().toLocaleTimeString();
+      localStorage.setItem("sxn_gauth_v1", JSON.stringify(gAuth));
+      renderGoogleUI();
+      if (!silent) toast("Synced with Google Drive!");
+    }).catch(function() {
+      $("sync-badge-txt").textContent = "Offline Saved";
+    });
+  }
+
+  function bindEvents() {
+    window.addEventListener("resize", syncSidebarPortal);
+
+    $("sxn-burger-btn").onclick = function() {
+      syncSidebarPortal();
+      $("sxn-sidebar").classList.add("open");
+      $("sxn-veil").classList.add("open");
+    };
+    $("sxn-close-sb-btn").onclick = closeDrawer;
+    $("sxn-veil").onclick = closeDrawer;
+
+    document.querySelectorAll(".sxn-nav-btn[data-view]").forEach(function(b) {
+      b.onclick = function() { switchView(this.getAttribute("data-view")); closeDrawer(); };
+    });
+    document.querySelectorAll(".sxn-bnav-item[data-view]").forEach(function(b) {
+      b.onclick = function() { switchView(this.getAttribute("data-view")); };
+    });
+
+    $("sxn-fab-new").onclick = function() { openEditor(null, null); };
+    $("bnav-new").onclick = function() { openEditor(null, null); };
+
+    $("btn-top-trash").onclick = function() { switchView(currentView === "trash" ? "notes" : "trash"); };
+    $("btn-toggle-grid").onclick = function() { isList = !isList; updateGridMode(); };
+    $("sxn-search").oninput = renderAllNotes;
+
+    $("home-cat-bar").onclick = function(e) {
+      var chip = e.target.closest(".filter-chip");
+      if (!chip) return;
+      document.querySelectorAll("#home-cat-bar .filter-chip").forEach(function(c) { c.classList.remove("selected"); });
+      chip.classList.add("selected");
+      catFilter = chip.getAttribute("data-cat");
+      renderAllNotes();
+    };
+    $("home-sort-sel").onchange = function() { sortOrder = this.value; renderAllNotes(); };
+
+    document.querySelectorAll("[data-tpl]").forEach(function(b) {
+      b.onclick = function() { closeDrawer(); openEditor(null, TEMPLATES[this.getAttribute("data-tpl")]); };
+    });
+
+    $("btn-add-folder").onclick = function() {
+      var name = prompt("New Folder Name:");
+      if (name && name.trim() && folders.indexOf(name.trim()) === -1) {
+        folders.push(name.trim());
+        saveOfflineData(false);
+        renderAllNotes();
+      }
+    };
+
+    $("btn-add-quick-todo").onclick = function() {
+      var v = $("inp-quick-todo").value.trim();
+      if (!v) return;
+      var now = new Date().toISOString();
+      notes.unshift({ id: "note_" + Date.now(), title: "To-Do: " + v.substring(0, 25), body: '<div class="sx-todo-row"><input type="checkbox"/><span>' + v + '</span></div>', folder: "General", tags: ["#todo"], color: "mint", pattern: "lined", isPinned: false, isArchived: false, isTrashed: false, createdAt: now, updatedAt: now });
+      $("inp-quick-todo").value = "";
+      saveOfflineData(true);
+      renderAllNotes();
+      renderTodoNotes();
+      toast("To-Do added offline!");
+    };
+
+    $("btn-empty-trash").onclick = function() {
+      notes = notes.filter(function(n) { return !n.isTrashed; });
+      saveOfflineData(true);
+      renderAllNotes();
+      toast("Trash emptied!");
+    };
+
+    // Fullscreen Editor Controls
+    $("fs-btn-back").onclick = function() {
+      saveEditorNote(false);
+      $("sxn-fs-editor").classList.remove("open");
+      switchView("notes");
+    };
+    // Save button saves and returns directly to Home
+    $("fs-btn-save").onclick = function() {
+      saveEditorNote(true);
+      $("sxn-fs-editor").classList.remove("open");
+      switchView("notes");
+      toast("Note saved!");
+    };
+
+    $("fs-inp-title").oninput = function() { clearTimeout(saveTimer); saveTimer = setTimeout(function() { saveEditorNote(false); }, 400); };
+    $("fs-inp-tags").oninput = function() { clearTimeout(saveTimer); saveTimer = setTimeout(function() { saveEditorNote(false); }, 400); };
+    $("fs-inp-body").oninput = function() { updateWordCount(); clearTimeout(saveTimer); saveTimer = setTimeout(function() { saveEditorNote(false); }, 400); };
+    $("fs-inp-title").onfocus = syncKeyboardViewport;
+    $("fs-inp-body").onfocus = syncKeyboardViewport;
+
+    $("fs-btn-pin").onclick = function() { curPinned = !curPinned; syncEditorVisuals(); saveEditorNote(false); toast(curPinned ? "Pinned" : "Unpinned"); };
+    $("fs-btn-lock").onclick = function() {
+      if (curLock) { curLock = ""; toast("Note unlocked"); }
+      else { var p = prompt("Set 4-digit PIN:"); if (p && /^\d{4}$/.test(p)) { curLock = p; toast("Note locked!"); } }
+      syncEditorVisuals(); saveEditorNote(false);
+    };
+
+    $("fs-btn-list-cycle").onclick = function() {
+      var ed = $("fs-inp-body");
+      ed.focus();
+      bulletStep = (bulletStep + 1) % 4;
+      if (bulletStep === 1) {
+        document.execCommand("insertUnorderedList");
+        toast("Bullets: Dots");
+      } else if (bulletStep === 2) {
+        document.execCommand("insertOrderedList");
+        toast("Bullets: 1, 2, 3");
+      } else if (bulletStep === 3) {
+        var sel = window.getSelection();
+        var ol = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode.closest("ol") : sel.anchorNode.parentElement.closest("ol")) : null;
+        if (!ol) { document.execCommand("insertOrderedList"); sel = window.getSelection(); ol = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode.closest("ol") : sel.anchorNode.parentElement.closest("ol")) : null; }
+        if (ol) ol.style.listStyleType = "lower-roman";
+        toast("Bullets: Roman (i, ii, iii)");
+      } else {
+        document.execCommand("insertOrderedList");
+      }
+      saveEditorNote(false);
+    };
+
+    $("fs-btn-align").onclick = function() {
+      alignStep = (alignStep + 1) % 4;
+      var cmds = ["justifyLeft", "justifyCenter", "justifyRight", "justifyFull"];
+      document.execCommand(cmds[alignStep]);
+      saveEditorNote(false);
+    };
+
+    $("fs-txt-color").oninput = function() { document.execCommand("foreColor", false, this.value); saveEditorNote(false); };
+    $("fs-bg-color").oninput = function() { document.execCommand("hiliteColor", false, this.value); saveEditorNote(false); };
+
+    $("fs-ribbon").onclick = function(e) {
+      var b = e.target.closest(".rib-btn");
+      if (!b) return;
+      var cmd = b.getAttribute("data-cmd");
+      var act = b.getAttribute("data-act");
+      if (cmd) { $("fs-inp-body").focus(); document.execCommand(cmd); saveEditorNote(false); }
+      else if (act === "todo") insertAtCursor('<div class="sx-todo-row"><input type="checkbox"/><span>Task item</span></div><br>');
+      else if (act === "quote") insertAtCursor('<blockquote style="border-left:4px solid #00a884;padding-left:10px;font-style:italic;">Quoted text...</blockquote><br>');
+      else if (act === "break") insertAtCursor('<hr style="border-top:2px dashed #00a884;margin:12px 0;"/><br>');
+      else if (act === "link") { var u = prompt("Enter URL:"); if (u) insertAtCursor('<a href="' + u + '" target="_blank">' + u + '</a> '); }
+      else if (act === "image") $("inp-file-img").click();
+      else if (act === "emoji") { var em = prompt("Type or paste emoji:", "🔥 ✨ ✅ 📌 💡"); if (em) insertAtCursor(em); }
+      else if (act === "sketch") $("mod-sketch").classList.add("open");
+      else if (act === "snippet") insertAtCursor('<pre class="sx-code-box">&lt;div&gt;Code Snippet&lt;/div&gt;</pre><br>');
+      else if (act === "translate") {
+        var txt = ($("fs-inp-body").innerText || "").trim();
+        if (!txt) { toast("Write text first"); return; }
+        var hasHi = /[\u0900-\u097F]/.test(txt);
+        fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + (hasHi ? "hi" : "en") + "&tl=" + (hasHi ? "en" : "hi") + "&dt=t&q=" + encodeURIComponent(txt))
+          .then(function(r) { return r.json(); })
+          .then(function(d) {
+            if (d && d[0]) insertAtCursor("<blockquote>" + d[0].map(function(x) { return x[0]; }).join("") + "</blockquote><br>");
+          }).catch(function() { toast("Internet needed for translation"); });
+      }
+    };
+
+    $("inp-file-img").onchange = function(e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(ev) { insertAtCursor('<img src="' + ev.target.result + '" alt="Img"/><br>'); toast("Image added!"); };
+      r.readAsDataURL(f);
+      e.target.value = "";
+    };
+
+    $("fs-btn-rec").onclick = function() {
+      var btn = this;
+      if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+        audioChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = function(ev) { if (ev.data.size > 0) audioChunks.push(ev.data); };
+        mediaRec.onstop = function() {
+          stream.getTracks().forEach(function(t) { t.stop(); });
+          btn.classList.remove("rec-live");
+          var rd = new FileReader();
+          rd.onloadend = function() { insertAtCursor('<audio controls src="' + rd.result + '"></audio><br>'); toast("Voice saved!"); };
+          rd.readAsDataURL(new Blob(audioChunks, { type: "audio/webm" }));
+        };
+        mediaRec.start();
+        btn.classList.add("rec-live");
+        toast("Recording... Tap again to stop");
+      }).catch(function() { toast("Mic permission denied"); });
+    };
+
+    $("fs-color-strip").onclick = function(e) {
+      var s = e.target.closest(".c-swatch");
+      if (!s) return;
+      curColor = s.getAttribute("data-c");
+      curCustomColor = "";
+      syncEditorVisuals();
+      saveEditorNote(false);
+    };
+    $("fs-custom-color").oninput = function() { curCustomColor = this.value; curColor = ""; syncEditorVisuals(); saveEditorNote(false); };
+    $("fs-pattern-strip").onclick = function(e) {
+      var p = e.target.closest(".p-swatch");
+      if (!p) return;
+      curPattern = p.getAttribute("data-p");
+      syncEditorVisuals();
+      saveEditorNote(false);
+    };
+
+    $("fs-exp-txt").onclick = function() {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([($("fs-inp-title").value || "Note") + "\n\n" + $("fs-inp-body").innerText], { type: "text/plain" }));
+      a.download = "note-sagarxtool.txt";
+      a.click();
+    };
+    $("fs-exp-md").onclick = function() {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["# " + ($("fs-inp-title").value || "Note") + "\n\n" + $("fs-inp-body").innerText], { type: "text/markdown" }));
+      a.download = "note-sagarxtool.md";
+      a.click();
+    };
+    $("fs-exp-pdf").onclick = function() {
+      $("sxn-print-box").innerHTML = "<h1>" + ($("fs-inp-title").value || "Note") + "</h1><hr>" + $("fs-inp-body").innerHTML;
+      window.print();
+    };
+
+    var skC = $("sk-canvas"), skX = skC.getContext("2d"), drawing = false;
+    function getPt(e) {
+      var r = skC.getBoundingClientRect();
+      var cx = e.touches ? e.touches[0].clientX : e.clientX;
+      var cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - r.left) * (skC.width / r.width), y: (cy - r.top) * (skC.height / r.height) };
+    }
+    skC.onmousedown = function(e) { drawing = true; var p = getPt(e); skX.beginPath(); skX.moveTo(p.x, p.y); };
+    skC.onmousemove = function(e) { if (!drawing) return; var p = getPt(e); skX.lineWidth = 3; skX.strokeStyle = $("sk-color").value; skX.lineTo(p.x, p.y); skX.stroke(); };
+    window.onmouseup = function() { drawing = false; };
+    skC.ontouchstart = function(e) { e.preventDefault(); drawing = true; var p = getPt(e); skX.beginPath(); skX.moveTo(p.x, p.y); };
+    skC.ontouchmove = function(e) { e.preventDefault(); if (!drawing) return; var p = getPt(e); skX.lineWidth = 3; skX.strokeStyle = $("sk-color").value; skX.lineTo(p.x, p.y); skX.stroke(); };
+    skC.ontouchend = function() { drawing = false; };
+
+    $("sk-clear").onclick = function() { skX.clearRect(0, 0, skC.width, skC.height); };
+    $("sk-cancel").onclick = function() { $("mod-sketch").classList.remove("open"); };
+    $("sk-insert").onclick = function() { insertAtCursor('<img src="' + skC.toDataURL("image/png") + '" alt="Sketch"/><br>'); $("mod-sketch").classList.remove("open"); };
+
+    $("sh-close").onclick = function() { $("mod-share").classList.remove("open"); };
+    $("sh-download").onclick = function() {
+      var a = document.createElement("a");
+      a.href = shareImgUrl;
+      a.download = "note-card-sagarxtool.png";
+      a.click();
+      toast("PNG Card downloaded!");
+    };
+    $("btn-open-guide").onclick = function() { closeDrawer(); $("mod-guide").classList.add("open"); };
+    $("gd-close").onclick = function() { $("mod-guide").classList.remove("open"); };
+    document.querySelectorAll(".faq-question").forEach(function(q) {
+      q.onclick = function() { this.parentElement.classList.toggle("active"); };
+    });
+
+    // Settings
+    $("cfg-theme").onchange = function() { settings.theme = this.value; applySettings(); saveOfflineData(false); };
+    $("cfg-font").onchange = function() { settings.font = this.value; applySettings(); saveOfflineData(false); };
+    $("cfg-size").oninput = function() { settings.size = parseInt(this.value, 10); applySettings(); saveOfflineData(false); };
+    $("cfg-spacing").onchange = function() { settings.spacing = this.value; applySettings(); saveOfflineData(false); };
+    $("cfg-spell").onchange = function() { settings.spell = this.checked; applySettings(); saveOfflineData(false); };
+    $("cfg-view").onchange = function() { settings.view = this.value; applySettings(); saveOfflineData(false); };
+    $("cfg-confirm-del").onchange = function() { settings.confirmDel = this.checked; saveOfflineData(false); };
+    $("cfg-drive-auto").onchange = function() { settings.driveAuto = this.checked; saveOfflineData(false); };
+
+    $("btn-set-pin").onclick = function() {
+      if (settings.pin) { settings.pin = ""; toast("App PIN removed"); }
+      else { var p = prompt("Enter 4-digit PIN:"); if (p && /^\d{4}$/.test(p)) { settings.pin = p; toast("App PIN enabled!"); } }
+      saveOfflineData(false);
+    };
+
+    $("btn-exp-json").onclick = function() {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ notes: notes, folders: folders }, null, 2)], { type: "application/json" }));
+      a.download = "retro-notes-backup-sagarxtool.json";
+      a.click();
+    };
+    $("btn-exp-txt").onclick = function() {
+      var t = notes.map(function(n) { return (n.title || "Note") + "\n" + (n.body || "").replace(/<[^>]*>/g, " "); }).join("\n\n---\n\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([t], { type: "text/plain" }));
+      a.download = "all-notes-sagarxtool.txt";
+      a.click();
+    };
+    $("btn-exp-md").onclick = function() {
+      var m = notes.map(function(n) { return "# " + (n.title || "Note") + "\n\n" + (n.body || "").replace(/<[^>]*>/g, " "); }).join("\n\n---\n\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([m], { type: "text/markdown" }));
+      a.download = "all-notes-sagarxtool.md";
+      a.click();
+    };
+    $("btn-imp-json").onclick = function() { $("inp-file-imp").click(); };
+    $("inp-file-imp").onchange = function(e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(ev) {
+        try {
+          var d = JSON.parse(ev.target.result);
+          if (d && Array.isArray(d.notes)) { notes = d.notes.concat(notes); saveOfflineData(false); renderAllNotes(); toast("Backup imported!"); return; }
+        } catch (err) {}
+        notes.unshift({ id: "note_" + Date.now(), title: f.name, body: ev.target.result, folder: "General", tags: [], color: "", pattern: "", isPinned: false, isArchived: false, isTrashed: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+        saveOfflineData(false);
+        renderAllNotes();
+        toast("File imported!");
+      };
+      r.readAsText(f);
+    };
+
+    // Optional Google Sign-In
+    $("btn-g-signin").onclick = function() {
+      if (!navigator.onLine) { toast("Offline mode: login not needed!"); return; }
+      var sc = document.createElement("script");
+      sc.src = "https://accounts.google.com/gsi/client";
+      sc.onload = function() {
+        var client = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: GOOGLE_SCOPES,
+          callback: function(resp) {
+            if (resp && resp.access_token) {
+              gAuth.token = resp.access_token;
+              fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + resp.access_token } })
+                .then(function(r) { return r.json(); })
+                .then(function(prof) {
+                  gAuth.profile = prof;
+                  localStorage.setItem("sxn_gauth_v1", JSON.stringify(gAuth));
+                  renderGoogleUI();
+                  syncDrive(false);
+                });
+            }
+          }
+        });
+        client.requestAccessToken({ prompt: "consent" });
+      };
+      document.head.appendChild(sc);
+    };
+
+    $("btn-g-signout").onclick = function() {
+      gAuth = { token: "", profile: null, lastSync: "" };
+      localStorage.removeItem("sxn_gauth_v1");
+      renderGoogleUI();
+      toast("Signed out. Offline data kept safe.");
+    };
+    $("btn-g-sync-now").onclick = function() {
+      if (!gAuth.token) $("btn-g-signin").click();
+      else syncDrive(false);
+    };
+  }
+
+  // Boot App Immediately
+  loadOfflineData();
+  if (settings.pin) {
+    var entered = prompt("Enter 4-Digit App PIN:");
+    if (entered !== settings.pin) {
+      $("sxn-app-root").innerHTML = '<div style="padding:40px;text-align:center;width:100%;"><h3>App Locked</h3><p>Refresh page and enter correct PIN.</p></div>';
+      return;
+    }
+  }
+  syncSidebarPortal();
+  initPwaOffline();
+  applySettings();
+  renderGoogleUI();
+  bindEvents();
+  renderAllNotes();
+})();
+//]]>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('https://thesaaagar.github.io/thesaaagar/sw.js')
+      .catch(function (err) {
+        console.log('SW registration note:', err);
+      });
+  });
+}
+
+
+</script>
+
