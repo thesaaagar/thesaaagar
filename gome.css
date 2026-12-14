@@ -992,7 +992,20 @@ kbd, .kbd { display: inline-flex; align-items: center; justify-content: center; 
 .dropdown-item { padding: 8px 12px; font-size: 13.5px; font-weight: 500; color: var(--md-text); text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 10px; border: none; background: var(--sx-transparent); width: 100%; text-align: left; border-radius: var(--border-radius-xs); transition: all 0.16s var(--ease-expo); }
 .dropdown-item:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); transform: translateX(4px); }
 
-.tabs-container { display: flex; border-bottom: 1.5px solid var(--md-border); margin-bottom: 16px; overflow-x: auto; width: 100%; gap: 4px; background: var(--md-surface-container); border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; padding: 4px 4px 0; }
+.tabs-container {
+  display: flex;
+  border-bottom: 1px solid var(--md-border);
+  margin-bottom: 16px;
+  overflow-x: auto;
+  overflow-y: hidden; /* Tabs ke andar vertical scrollbar ko block karega */
+  scrollbar-width: thin; /* Firefox support ke liye */
+  width: 100%;
+  gap: 4px;
+  background: var(--md-surface-container);
+  border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+  padding: 4px 4px 0;
+}
+
 .tab-button { background: none; border: none; padding: 10px 16px; font-size: 13.5px; font-weight: 600; color: var(--md-text-variant); cursor: pointer; position: relative; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease; font-family: inherit; }
 .tab-button:hover { color: var(--md-primary); }
 .tab-button.tab-active { color: var(--md-primary); }
