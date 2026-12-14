@@ -439,10 +439,25 @@ a {
 ::selection { background-color: var(--md-primary); color: var(--md-on-primary); }
 
 /* Custom Scrollbars */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--sx-transparent); }
-::-webkit-scrollbar-thumb { background: var(--md-outline); border-radius: var(--border-radius-full); }
-::-webkit-scrollbar-thumb:hover { background: var(--md-primary); }
+::-webkit-scrollbar { 
+  width: 0px;               /* Vertical scrollbar ko hide karega */
+  height: 2px;              /* Horizontal scrollbar ko patla (2px) karega */
+  background: transparent;
+}
+::-webkit-scrollbar:vertical {
+  width: 0px;
+  display: none;
+}
+::-webkit-scrollbar-track { 
+  background: var(--sx-transparent); 
+}
+::-webkit-scrollbar-thumb { 
+  background: var(--md-outline); 
+  border-radius: var(--border-radius-full); 
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: var(--md-primary); 
+}
 
 /* ==========================================================================
    5. PWA SPLASH SCREEN (#sagarx-pwa-splash)
